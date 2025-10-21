@@ -15,9 +15,41 @@ To write a program to prepare EMI calculator using function without return type 
 
 ## PROGRAM
 
+#include <stdio.h>
+#include <math.h>
+
+void calculateEMI(float principal, float rate, int months);
+
+int main() {
+    float principal, rate;
+    int months;
+    printf("Enter principal amount: ");
+    scanf("%f", &principal);
+
+    printf("Enter annual interest rate (in %%): ");
+    scanf("%f", &rate);
+
+    printf("Enter loan duration in months: ");
+    scanf("%d", &months);
+    rate = rate / (12 * 100);
+
+    calculateEMI(principal, rate, months);
+
+    return 0;
+}
+
+void calculateEMI(float pr, float r, int t) {
+    float emi;
+
+    emi = (pr * r * pow(1 + r, t)) / (pow(1 + r, t) - 1);
+
+    printf("Monthly EMI is: %.2f\n", emi);
+}
+
 
 ## OUTPUT
 
+<img width="755" height="815" alt="Screenshot 2025-10-21 115135" src="https://github.com/user-attachments/assets/616366f6-a0a7-4297-b0ff-4f2ef2d0ab1f" />
 
 
 
@@ -44,9 +76,33 @@ To write a C program to generate the Fibonacci series for the value 6.
 
 ## PROGRAM
 
+#include <stdio.h>
+
+int main() {
+    int n = 6; 
+    int first = 0, second = 1, next, i;
+
+    printf("Fibonacci series for %d terms:\n", n);
+
+    
+    printf("%d %d ", first, second);
+
+    
+    for (i = 2; i < n; i++) {
+        next = first + second;
+        printf("%d ", next);
+        first = second;
+        second = next;
+    }
+
+    printf("\n");
+    return 0;
+}
+
 ## OUTPUT
 
 
+<img width="564" height="653" alt="Screenshot 2025-10-21 115156" src="https://github.com/user-attachments/assets/44257ad0-467b-4704-8970-092aff240df4" />
 
 
 
@@ -72,9 +128,34 @@ To write a C program to read n elements as input and print the last element of t
 
 ## PROGRAM
 
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int arr[n]; 
+
+    
+    printf("Enter %d elements:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    
+    printf("Last element is: %d\n", arr[n - 1]);
+
+    return 0;
+}
+
+
 ## OUTPUT
 
 
+<img width="526" height="665" alt="Screenshot 2025-10-21 115209" src="https://github.com/user-attachments/assets/25129800-0f3e-4843-8328-2309d8951a26" />
 
 
 
@@ -102,10 +183,36 @@ To write a C Program to count total number of positive elements in an array.
 
 ## PROGRAM
 
+#include <stdio.h>
+
+int main() {
+    int n, count = 0;
+
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int arr[n];
+
+    printf("Enter %d elements:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+
+        
+        if (arr[i] > 0) {
+            count++;
+        }
+    }
+
+   
+    printf("Total number of positive elements: %d\n", count);
+
+    return 0;
+}
 
 ## OUTPUT
 
 
+<img width="697" height="767" alt="Screenshot 2025-10-21 115222" src="https://github.com/user-attachments/assets/dd157754-e458-4b07-895b-61cf039b4fcd" />
 
 
 
@@ -138,8 +245,39 @@ To write a C program to replace all even elements with 'E' in one dimensional ar
 
 ## Program:
 
+#include <stdio.h>
+
+int main() {
+    int n;
+
+    
+    printf("Enter number of elements: ");
+    scanf("%d", &n);
+
+    int arr[n];
+
+   
+    printf("Enter %d elements:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("Updated array:\n");
+    for (int i = 0; i < n; i++) {
+        if (arr[i] % 2 == 0) {
+            printf("E ");
+        } else {
+            printf("%d ", arr[i]);
+        }
+    }
+
+    printf("\n");
+    return 0;
+}
+
 ## Output:
  
+<img width="638" height="830" alt="Screenshot 2025-10-21 115237" src="https://github.com/user-attachments/assets/78b76593-434f-469b-9f13-16e00b9d0383" />
 
 
 ## Result:
